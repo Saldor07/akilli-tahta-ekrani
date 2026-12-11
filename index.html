@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Akıllı Tahta Ekranı</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, sans-serif;
+    user-select: none;
+  }
+  body {
+    background: linear-gradient(180deg, #f3e9f2 0%, #e7dceb 100%);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .header { text-align: center; padding-top: 16px; }
+  .header h1 {
+    color: #9e1b32;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #d4c4d8;
+    width: 96%;
+    margin: 0 auto;
+  }
+  .header .sub {
+    color: #821d4b;
+    font-size: 25px;
+    font-weight: 700;
+    margin-top: 14px;
+  }
+
+  .main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9%;
+    margin-top: -10px;
+  }
+  .qr-box { text-align: center; color: #821d4b; font-size: 13px; font-weight: 600; }
+  .qr-box img {
+    width: 118px; height: 118px; object-fit: contain;
+    display: block; margin: 0 auto 6px; background: #fff;
+  }
+  .logo-area img { max-height: 235px; width: auto; object-fit: contain; display: block; }
+
+  .info-area { text-align: center; }
+  .timer-text { font-size: 24px; color: #421c38; margin-bottom: 24px; }
+  .timer-text span { color: #c1121f; font-size: 31px; font-weight: 700; margin: 0 6px; }
+  .quote { font-size: 24px; color: #421c38; margin-bottom: 14px; min-height: 32px; }
+  .author { font-size: 23px; color: #421c38; }
+
+  .controls { display: flex; justify-content: center; gap: 24px; margin-bottom: 10px; }
+  .ctrl-btn {
+    display: flex; align-items: center; gap: 8px; background: transparent;
+    border: 1px solid transparent; padding: 6px 14px; font-size: 15px;
+    color: #421c38; cursor: pointer; border-radius: 3px;
+  }
+  .ctrl-btn:hover { background: rgba(255, 255, 255, 0.45); border-color: #a393a8; }
+  .footer {
+    background: #ded2df; border-top: 1px solid #c5b5c7; padding: 5px 18px;
+    display: flex; justify-content: space-between; font-size: 14px;
+    color: #421c38; font-weight: 700;
+  }
+
+  /* Şifre Penceresi */
+  .modal {
+    display: none; position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); width: 390px;
+    border: 1px solid #7f9db9; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); z-index: 100;
+  }
+  .modal.mobil { background: #bde0fe; }
+  .modal.ayar { background: #e0c3fc; }
+  .modal-top {
+    background: #f0f0f0; padding: 4px 8px; display: flex;
+    justify-content: flex-end; border-bottom: 1px solid #ccc;
+  }
+  .close-win { cursor: pointer; padding: 0 6px; font-weight: bold; }
+  .modal-body { padding: 14px 18px 18px; }
+  .modal-title { font-size: 14px; font-weight: 700; color: #1d3557; margin-bottom: 10px; }
+  .input-wrap { position: relative; margin-bottom: 14px; }
+  .pass-input {
+    width: 100%; height: 38px; font-size: 20px; padding: 4px 34px 4px 10px;
+    border: 1px solid #7f9db9; background: #fff; outline: none; user-select: text;
+  }
+  .clear-x { position: absolute; right: 10px; top: 8px; color: #999; cursor: pointer; font-weight: bold; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .key {
+    height: 44px; font-size: 20px; font-weight: 700; color: #5c1a33;
+    border: 1px solid #8d99ae; cursor: pointer; border-radius: 2px;
+  }
+  .mobil .key { background: #ffddd2; }
+  .ayar .key { background: #bde0fe; }
+  .key:active { filter: brightness(0.92); }
+  .key.enter { grid-column: span 3; }
+  .err-msg {
+    color: #c1121f; font-size: 13px; font-weight: 700;
+    text-align: center; margin-top: 8px; min-height: 18px;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translate(-50%, -50%); }
+    25% { transform: translate(-53%, -50%); }
+    75% { transform: translate(-47%, -50%); }
+  }
+  .shake { animation: shake 0.25s; }
+
+  /* Ayarlar (Ver 2.0.0) Penceresi */
+  .settings-win {
+    display: none; position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); width: 790px; max-width: 96vw;
+    max-height: 92vh; overflow-y: auto; background: #e6ecef;
+    border: 1px solid #6c8299; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    z-index: 200; font-size: 12px; color: #1c2833;
+  }
+  .sw-titlebar {
+    background: linear-gradient(90deg, #dce6f1, #cfdbe8);
+    padding: 5px 10px; display: flex; justify-content: space-between;
+    align-items: center; border-bottom: 1px solid #9fb3c8; font-weight: 700;
+  }
+  .sw-tabs {
+    display: flex; gap: 14px; padding: 6px 12px;
+    background: #eef3f7; border-bottom: 1px solid #c5d1de; font-weight: 600;
+  }
+  .sw-tabs span.active { color: #0f4c81; text-decoration: underline; }
+  .sw-content { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; padding: 12px 16px; }
+  .sw-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .sw-row label.lbl { width: 125px; text-align: right; font-weight: 600; }
+  .sw-row input[type="text"], .sw-row input[type="password"], .sw-row input[type="number"], .sw-row select {
+    padding: 3px 6px; border: 1px solid #8fa3b8; background: #fff; font-size: 12px; user-select: text;
+  }
+  .sw-right-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .meb-emblem {
+    width: 145px; height: 145px; border-radius: 50%; border: 3px solid #b51724;
+    background: #fff; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 8px; color: #b51724; font-weight: 700;
+  }
+  .meb-emblem small { font-size: 8px; line-height: 1.2; }
+  .meb-emblem strong { font-size: 15px; margin: 4px 0; }
+  .side-btn {
+    width: 195px; padding: 5px 8px; background: #f4f7fa;
+    border: 1px solid #8fa3b8; border-radius: 3px; cursor: pointer; font-weight: 600;
+  }
+  .side-btn:hover { background: #e2ebf3; }
+  .sw-checks { padding: 4px 16px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; }
+  .sw-checks label { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 11px; }
+  .sleep-bar {
+    margin: 4px 16px 10px; padding: 5px 10px; background: #d5dee6;
+    border: 1px solid #aebbc7; display: flex; align-items: center; gap: 10px; font-weight: 700;
+  }
+  .sw-bottom-btns {
+    display: flex; justify-content: center; gap: 8px; padding: 8px 12px 12px;
+    background: #dde5ed; border-top: 1px solid #b8c4d0; flex-wrap: wrap;
+  }
+  .bot-btn {
+    padding: 6px 12px; background: #f7f9fb; border: 1px solid #7d91a6;
+    border-radius: 3px; cursor: pointer; font-weight: 700; font-size: 11px;
+  }
+  .bot-btn:hover { background: #e6eef6; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1 id="schoolTitle">ANTALYA UĞUR OKULLARI KONYAALTI KAMPÜSÜ</h1>
+  <div class="sub" id="classTitle">( 8A )</div>
+</div>
+
+<div class="main">
+  <div class="qr-box">
+    <img src="qr.png" alt="QR Kod">
+    [ QR Kodu Okutun ]
+  </div>
+
+  <div class="logo-area">
+    <img src="fatih.png" alt="FATİH Logosu">
+  </div>
+
+  <div class="qr-box">
+    <img src="qr.png" alt="QR Kod">
+    [ QR Kodu Okutun ]
+  </div>
+</div>
+
+<div class="info-area">
+  <div class="timer-text">Akıllı tahta kendini <span id="sec">136</span> saniye içinde kapatacak..</div>
+  <div class="quote" id="quote">"Sanatsız kalan bir milletin hayat damarlarından biri kopmuş demektir. "</div>
+  <div class="author" id="author">Mustafa Kemal ATATÜRK</div>
+</div>
+
+<div>
+  <div class="controls">
+    <button type="button" class="ctrl-btn" id="btnMobil">📱 Mobil Giriş</button>
+    <button type="button" class="ctrl-btn" id="btnKapat">🔴 Kapat</button>
+    <button type="button" class="ctrl-btn" id="btnAyar">⚙️ Ayarlar</button>
+  </div>
+  <div class="footer">
+    <span id="dateStr">8.12.2026</span>
+    <span>USBKEY PROGRAMI v2.0.0 &lt;Mobil Anahtar ile ANDROID ve IPHONE Telefonlarla Tahtayı Açabilirsiniz &gt;</span>
+    <span id="timeStr">13:21:33</span>
+  </div>
+</div>
+
+<!-- Şifre Penceresi -->
+<div class="modal mobil" id="modal">
+  <div class="modal-top"><span class="close-win" id="closeWin">✕</span></div>
+  <div class="modal-body">
+    <div class="modal-title" id="modalTitle">EKRANI AÇMAK için MOBİL PAROLA Giriniz.</div>
+    <div class="input-wrap">
+      <input type="password" class="pass-input" id="passInput" autocomplete="off">
+      <span class="clear-x" id="clearX">✕</span>
+    </div>
+    <div class="keypad" id="keypad"></div>
+    <div class="err-msg" id="errMsg"></div>
+  </div>
+</div>
+
+<!-- Ayarlar (Ver 2.0.0) Ekranı -->
+<div class="settings-win" id="settingsWin">
+  <div class="sw-titlebar">
+    <span>⚙️ Ayarlar ( Ver 2.0.0 )</span>
+    <span class="close-win" id="closeSettings">✕</span>
+  </div>
+  <div class="sw-tabs">
+    <span class="active">Genel Ayarlar</span>
+    <span>Extra İşlemler</span>
+    <span>Windows Sistem Ayarları</span>
+  </div>
+  <div class="sw-content">
+    <div>
+      <div class="sw-row">
+        <label class="lbl">Okul Adı :</label>
+        <input type="text" id="cfgSchool" value="ANTALYA UĞUR OKULLARI KONYAALTI KAMPÜSÜ" style="width:235px;">
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Okul Kodu :</label>
+        <input type="text" id="cfgCode" value="49985" style="width:95px;">
+        <label><input type="checkbox" id="cfgShowCode" checked> Göster</label>
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Güvenlik Kodu :</label>
+        <input type="password" id="cfgSecCode" value="AA123" style="width:95px;">
+        <span>AA123</span>
+      </div>
+      <div class="sw-row">
+        <label class="lbl">İpucu:</label>
+        <span style="color:#555;">SE****06</span>
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Sınıf Adı :</label>
+        <input type="text" id="cfgClass" value="8A" style="width:95px;">
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Tahta Kapanış Saati :</label>
+        <input type="text" value="18:00" style="width:65px;">
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Geri Sayım Süresi :</label>
+        <input type="number" id="cfgCountdown" value="136" style="width:65px;"> Saniye
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Ders Süresi :</label>
+        <input type="number" value="40" style="width:65px;"> Dakika
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Veciz Söz Süresi :</label>
+        <input type="number" value="20" style="width:65px;"> Saniye
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Mobil Parola Süresi :</label>
+        <input type="number" value="2" style="width:65px;"> Dakika
+      </div>
+      <div class="sw-row">
+        <label class="lbl">Zemin Rengi :</label>
+        <input type="color" id="cfgBg" value="#f3e9f2">
+        <span>Yazı Rengi :</span>
+        <input type="color" id="cfgFg" value="#421c38">
+      </div>
+    </div>
+
+    <div class="sw-right-box">
+      <div class="sw-row" style="margin-bottom:2px;">
+        <span>Zemin Resmi Seç</span>
+        <button type="button" class="bot-btn" onclick="alert('Zemin resmi seçildi.')">Gözat</button>
+      </div>
+      <div class="meb-emblem">
+        <small>T.C. MİLLÎ EĞİTİM</small>
+        <strong>MEB</strong>
+        <small>BAKANLIĞI</small>
+      </div>
+      <button type="button" class="side-btn" onclick="alert('Giriş parolası değiştirme penceresi.')">🔑 Giriş PAROLASI Değiştir</button>
+      <button type="button" class="side-btn" onclick="alert('Sistem güncel (v2.0.0).')">🔄 Güncelleme Kontrol Et</button>
+      <button type="button" class="side-btn" onclick="alert('Veciz sözler listesi açıldı.')">💬 Veciz Sözler</button>
+      <button type="button" class="side-btn" onclick="alert('Varsayılan ayarlara sıfırlandı.')">♻️ Ayarları Sıfırla</button>
+      <button type="button" class="side-btn" onclick="alert('USBKEY kaldırma işlemi.')">🗑️ USBKEY Kaldır</button>
+      <a href="#" style="color:#1d3557; font-weight:700;" onclick="event.preventDefault(); alert('Koruma durduruldu.');">Korumayı Durdur ve Programı Kapat..</a>
+    </div>
+  </div>
+
+  <div class="sw-checks">
+    <label><input type="checkbox" checked> MOBİLDEN AÇILSIN.</label>
+    <label><input type="checkbox" checked> SİSTEM KORUMASI AKTİF.</label>
+    <label><input type="checkbox"> GÜVENLİ MODTA AÇILMAYI ENGELLE.</label>
+    <label><input type="checkbox" checked> UZAKTAN ERİŞİME İZİN VER.</label>
+    <label><input type="checkbox"> KİLİT MODUNU AÇ</label>
+  </div>
+
+  <div class="sleep-bar">
+    <span>TENEFFÜSTE</span>
+    <label><input type="checkbox"> HAZIRDA Beklet</label>
+    <label><input type="checkbox"> UYKUDA Beklet.</label>
+  </div>
+
+  <div class="sw-bottom-btns">
+    <button type="button" class="bot-btn" onclick="alert('Dosyadan ayarlar yüklendi.')">Dosyadan Ayarları Yükle</button>
+    <button type="button" class="bot-btn" onclick="alert('Ayarlar dosyaya kaydedildi.')">Ayarları Dosyaya Kaydet</button>
+    <button type="button" class="bot-btn" onclick="document.getElementById('btnAyar').click()">Ekran Klavyesi</button>
+    <button type="button" class="bot-btn" id="saveSettingsBtn">⚙️ Ayarları Kaydet</button>
+    <button type="button" class="bot-btn" id="exitSettingsBtn">❌ Çıkış</button>
+  </div>
+</div>
+
+<script>
+window.addEventListener("load", function () {
+  var modes = [
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+    ["a", "b", "c", "ç", "d", "e", "f", "g", "ğ", "h"],
+    ["ı", "i", "j", "k", "l", "m", "n", "o", "ö", "p"],
+    ["r", "s", "ş", "t", "u", "ü", "v", "y", "z", "q"],
+    ["A", "B", "C", "Ç", "D", "E", "F", "G", "Ğ", "H"],
+    ["I", "İ", "J", "K", "L", "M", "N", "O", "Ö", "P"],
+    ["R", "S", "Ş", "T", "U", "Ü", "V", "Y", "Z", "W"]
+  ];
+  var modeIdx = 0;
+  var currentType = "mobil";
+
+  var modal = document.getElementById("modal");
+  var modalTitle = document.getElementById("modalTitle");
+  var passInput = document.getElementById("passInput");
+  var keypad = document.getElementById("keypad");
+  var errMsg = document.getElementById("errMsg");
+  var settingsWin = document.getElementById("settingsWin");
+
+  function drawKeys() {
+    var set = modes[modeIdx];
+    keypad.innerHTML = "";
+
+    for (var i = 0; i < 9; i++) {
+      makeKey(set[i], null);
+    }
+    makeKey("Aa", function () {
+      modeIdx = (modeIdx + 1) % modes.length;
+      drawKeys();
+    });
+    makeKey(set[9], null);
+    makeKey("Sil", function () {
+      passInput.value = passInput.value.slice(0, -1);
+    });
+
+    var enter = document.createElement("button");
+    enter.type = "button";
+    enter.className = "key enter";
+    enter.textContent = "Giriş";
+    enter.onclick = checkLogin;
+    keypad.appendChild(enter);
+  }
+
+  function makeKey(txt, fn) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "key";
+    btn.textContent = txt;
+    btn.onclick = fn || function () {
+      passInput.value += txt;
+      errMsg.textContent = "";
+    };
+    keypad.appendChild(btn);
+  }
+
+  function clearBox() {
+    passInput.value = "";
+    errMsg.textContent = "";
+  }
+
+  window.openModal = function (kind) {
+    currentType = kind;
+    modal.className = "modal " + kind;
+    modalTitle.textContent = kind === "mobil"
+      ? "EKRANI AÇMAK için MOBİL PAROLA Giriniz."
+      : "Sistem AYARLARINA Giriş için PAROLA Giriniz.";
+    modeIdx = 0;
+    clearBox();
+    drawKeys();
+    modal.style.display = "block";
+    passInput.focus();
+  };
+
+  window.closeModal = function () {
+    modal.style.display = "none";
+  };
+
+  function checkLogin() {
+    if (currentType === "ayar" && passInput.value === "12345") {
+      modal.style.display = "none";
+      passInput.value = "";
+      errMsg.textContent = "";
+      settingsWin.style.display = "block";
+      return;
+    }
+
+    errMsg.textContent = "Hatalı Parola! Lütfen tekrar deneyiniz.";
+    passInput.value = "";
+    modal.classList.remove("shake");
+    void modal.offsetWidth;
+    modal.classList.add("shake");
+  }
+
+  passInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      checkLogin();
+    }
+  });
+
+  document.getElementById("btnMobil").onclick = function () {
+    window.openModal("mobil");
+  };
+  document.getElementById("btnAyar").onclick = function () {
+    window.openModal("ayar");
+  };
+  document.getElementById("btnKapat").onclick = function () {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+  } else {
+    document.exitFullscreen();
+  }
+};
+  document.getElementById("closeWin").onclick = window.closeModal;
+  document.getElementById("clearX").onclick = clearBox;
+
+  document.getElementById("closeSettings").onclick = function () {
+    settingsWin.style.display = "none";
+  };
+  document.getElementById("exitSettingsBtn").onclick = function () {
+    settingsWin.style.display = "none";
+  };
+  document.getElementById("saveSettingsBtn").onclick = function () {
+    document.getElementById("schoolTitle").textContent = document.getElementById("cfgSchool").value;
+    var cls = document.getElementById("cfgClass").value.trim();
+    document.getElementById("classTitle").textContent = "( " + cls + " )";
+    var newSec = parseInt(document.getElementById("cfgCountdown").value, 10);
+    if (!isNaN(newSec) && newSec >= 0) {
+      sec = newSec;
+      secEl.textContent = sec;
+    }
+    document.body.style.background = document.getElementById("cfgBg").value;
+    document.querySelector(".info-area").style.color = document.getElementById("cfgFg").value;
+    alert("Ayarlar kaydedildi.");
+  };
+
+  var sec = 136;
+  var secEl = document.getElementById("sec");
+  var dateEl = document.getElementById("dateStr");
+  var timeEl = document.getElementById("timeStr");
+
+  setInterval(function () {
+    if (sec > 0) {
+      sec = sec - 1;
+      secEl.textContent = sec;
+    }
+    var now = new Date();
+    dateEl.textContent = now.getDate() + "." + (now.getMonth() + 1) + "." + now.getFullYear();
+    timeEl.textContent = now.toTimeString().slice(0, 8);
+  }, 1000);
+});
+</script>
+</body>
+</html>
