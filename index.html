@@ -20,45 +20,54 @@
     overflow: hidden;
   }
 
-  .header { text-align: center; padding-top: 16px; }
+  .header { text-align: center; padding-top: 14px; }
   .header h1 {
     color: #9e1b32;
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 700;
     letter-spacing: 0.8px;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid #d4c4d8;
     width: 96%;
     margin: 0 auto;
   }
   .header .sub {
     color: #821d4b;
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 700;
-    margin-top: 14px;
+    margin-top: 10px;
   }
 
   .main {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 9%;
-    margin-top: -10px;
+    padding: 6px 9%;
   }
-  .qr-box { text-align: center; color: #821d4b; font-size: 13px; font-weight: 600; }
+  .qr-box {
+    text-align: center;
+    color: #821d4b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
   .qr-box img {
-    width: 118px; height: 118px; object-fit: contain;
-    display: block; margin: 0 auto 6px; background: #fff;
+    width: 102px;
+    height: 102px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 6px;
+    background: #fff;
   }
-  .logo-area img { max-height: 235px; width: auto; object-fit: contain; display: block; }
+  .logo-area img { max-height: 215px; width: auto; object-fit: contain; display: block; }
 
-  .info-area { text-align: center; }
-  .timer-text { font-size: 24px; color: #421c38; margin-bottom: 24px; }
-  .timer-text span { color: #c1121f; font-size: 31px; font-weight: 700; margin: 0 6px; }
-  .quote { font-size: 24px; color: #421c38; margin-bottom: 14px; min-height: 32px; }
-  .author { font-size: 23px; color: #421c38; }
+  .info-area { text-align: center; padding: 0 20px; }
+  .timer-text { font-size: 23px; color: #421c38; margin-bottom: 18px; }
+  .timer-text span { color: #c1121f; font-size: 30px; font-weight: 700; margin: 0 6px; }
+  .quote { font-size: 22px; color: #421c38; margin-bottom: 10px; min-height: 30px; }
+  .author { font-size: 21px; color: #421c38; }
 
-  .controls { display: flex; justify-content: center; gap: 24px; margin-bottom: 10px; }
+  .controls { display: flex; justify-content: center; gap: 24px; margin-bottom: 8px; }
   .ctrl-btn {
     display: flex; align-items: center; gap: 8px; background: transparent;
     border: 1px solid transparent; padding: 6px 14px; font-size: 15px;
@@ -66,8 +75,8 @@
   }
   .ctrl-btn:hover { background: rgba(255, 255, 255, 0.45); border-color: #a393a8; }
   .footer {
-    background: #ded2df; border-top: 1px solid #c5b5c7; padding: 5px 18px;
-    display: flex; justify-content: space-between; font-size: 14px;
+    background: #ded2df; border-top: 1px solid #c5b5c7; padding: 6px 18px;
+    display: flex; justify-content: space-between; gap: 12px; font-size: 14px;
     color: #421c38; font-weight: 700;
   }
 
@@ -86,6 +95,7 @@
   .close-win { cursor: pointer; padding: 0 6px; font-weight: bold; }
   .modal-body { padding: 14px 18px 18px; }
   .modal-title { font-size: 14px; font-weight: 700; color: #1d3557; margin-bottom: 10px; }
+  .mobil-trigger { text-decoration: none; cursor: pointer; }
   .input-wrap { position: relative; margin-bottom: 14px; }
   .pass-input {
     width: 100%; height: 38px; font-size: 20px; padding: 4px 34px 4px 10px;
@@ -137,13 +147,6 @@
     padding: 3px 6px; border: 1px solid #8fa3b8; background: #fff; font-size: 12px; user-select: text;
   }
   .sw-right-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .meb-emblem {
-    width: 145px; height: 145px; border-radius: 50%; border: 3px solid #b51724;
-    background: #fff; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; text-align: center; padding: 8px; color: #b51724; font-weight: 700;
-  }
-  .meb-emblem small { font-size: 8px; line-height: 1.2; }
-  .meb-emblem strong { font-size: 15px; margin: 4px 0; }
   .side-btn {
     width: 195px; padding: 5px 8px; background: #f4f7fa;
     border: 1px solid #8fa3b8; border-radius: 3px; cursor: pointer; font-weight: 600;
@@ -164,6 +167,89 @@
     border-radius: 3px; cursor: pointer; font-weight: 700; font-size: 11px;
   }
   .bot-btn:hover { background: #e6eef6; }
+
+  .quote-win {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 440px;
+    max-width: 94vw;
+    background: #eef3f7;
+    border: 1px solid #6c8299;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    z-index: 300;
+    font-size: 12px;
+    color: #1c2833;
+  }
+  .qw-body { padding: 14px 16px; }
+  .qw-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .qw-row input {
+    width: 70px;
+    padding: 4px 6px;
+    border: 1px solid #8fa3b8;
+    background: #fff;
+  }
+  .qw-list {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid #b8c4d0;
+    background: #fff;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+  }
+  .qw-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #e6ecef;
+    line-height: 1.4;
+  }
+  .qw-item:last-child { border-bottom: none; }
+  .qw-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .shutdown-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+  }
+  .shutdown-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .shutdown-spinner {
+    width: 54px;
+    height: 54px;
+    border: 5px solid rgba(255, 255, 255, 0.25);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spinCircle 0.9s linear infinite;
+  }
+  .shutdown-label {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+  @keyframes spinCircle {
+    to { transform: rotate(360deg); }
+  }
 </style>
 </head>
 <body>
@@ -174,7 +260,7 @@
 </div>
 
 <div class="main">
-  <div class="qr-box">
+  <div class="qr-box" title="Mobil Parola Ekranı">
     <img src="qr.png" alt="QR Kod">
     [ QR Kodu Okutun ]
   </div>
@@ -183,7 +269,7 @@
     <img src="fatih.png" alt="FATİH Logosu">
   </div>
 
-  <div class="qr-box">
+  <div class="qr-box" title="Mobil Parola Ekranı">
     <img src="qr.png" alt="QR Kod">
     [ QR Kodu Okutun ]
   </div>
@@ -202,7 +288,7 @@
     <button type="button" class="ctrl-btn" id="btnAyar">⚙️ Ayarlar</button>
   </div>
   <div class="footer">
-    <span id="dateStr">8.12.2026</span>
+    <span id="dateStr" style="cursor:pointer;" title="Tam Ekran">8.12.2026</span>
     <span>USBKEY PROGRAMI v2.0.0 &lt;Mobil Anahtar ile ANDROID ve IPHONE Telefonlarla Tahtayı Açabilirsiniz &gt;</span>
     <span id="timeStr">13:21:33</span>
   </div>
@@ -271,7 +357,7 @@
       </div>
       <div class="sw-row">
         <label class="lbl">Veciz Söz Süresi :</label>
-        <input type="number" value="20" style="width:65px;"> Saniye
+        <input type="number" id="cfgQuoteDuration" value="10" min="1" style="width:65px;"> Saniye
       </div>
       <div class="sw-row">
         <label class="lbl">Mobil Parola Süresi :</label>
@@ -290,14 +376,12 @@
         <span>Zemin Resmi Seç</span>
         <button type="button" class="bot-btn" onclick="alert('Zemin resmi seçildi.')">Gözat</button>
       </div>
-      <div class="meb-emblem">
-        <small>T.C. MİLLÎ EĞİTİM</small>
-        <strong>MEB</strong>
-        <small>BAKANLIĞI</small>
+      <div style="width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #8fa3b8; border-radius: 6px; padding: 8px;">
+        <img src="fatih.png" alt="FATİH Logosu" style="max-width: 100%; max-height: 100%; object-fit: contain;">
       </div>
       <button type="button" class="side-btn" onclick="alert('Giriş parolası değiştirme penceresi.')">🔑 Giriş PAROLASI Değiştir</button>
       <button type="button" class="side-btn" onclick="alert('Sistem güncel (v2.0.0).')">🔄 Güncelleme Kontrol Et</button>
-      <button type="button" class="side-btn" onclick="alert('Veciz sözler listesi açıldı.')">💬 Veciz Sözler</button>
+      <button type="button" class="side-btn" id="openQuoteWinBtn">💬 Veciz Sözler</button>
       <button type="button" class="side-btn" onclick="alert('Varsayılan ayarlara sıfırlandı.')">♻️ Ayarları Sıfırla</button>
       <button type="button" class="side-btn" onclick="alert('USBKEY kaldırma işlemi.')">🗑️ USBKEY Kaldır</button>
       <a href="#" style="color:#1d3557; font-weight:700;" onclick="event.preventDefault(); alert('Koruma durduruldu.');">Korumayı Durdur ve Programı Kapat..</a>
@@ -307,7 +391,7 @@
   <div class="sw-checks">
     <label><input type="checkbox" checked> MOBİLDEN AÇILSIN.</label>
     <label><input type="checkbox" checked> SİSTEM KORUMASI AKTİF.</label>
-    <label><input type="checkbox"> GÜVENLİ MODTA AÇILMAYI ENGELLE.</label>
+    <button type="button" class="bot-btn" id="resetDefaultSettingsBtn">AYARLARI VARSAYILAN YAP</button>
     <label><input type="checkbox" checked> UZAKTAN ERİŞİME İZİN VER.</label>
     <label><input type="checkbox"> KİLİT MODUNU AÇ</label>
   </div>
@@ -327,8 +411,38 @@
   </div>
 </div>
 
+<div class="quote-win" id="quoteWin">
+  <div class="sw-titlebar">
+    <span>💬 Veciz Sözler Ayarı</span>
+    <span class="close-win" id="closeQuoteWin">✕</span>
+  </div>
+  <div class="qw-body">
+    <div class="qw-row">
+      <label for="qwSeconds">Değişim Süresi :</label>
+      <input type="number" id="qwSeconds" value="10" min="1">
+      <span>Saniye</span>
+    </div>
+    <div class="qw-list" id="qwListPreview"></div>
+    <div class="qw-actions">
+      <button type="button" class="bot-btn" id="saveQuoteWinBtn">Kaydet</button>
+      <button type="button" class="bot-btn" id="cancelQuoteWinBtn">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<div class="shutdown-overlay" id="shutdownOverlay">
+  <div class="shutdown-box" id="shutdownBox">
+    <div class="shutdown-spinner"></div>
+    <div class="shutdown-label">Kapatılıyor</div>
+  </div>
+</div>
+
 <script>
 window.addEventListener("load", function () {
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
   var modes = [
     ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
     ["a", "b", "c", "ç", "d", "e", "f", "g", "ğ", "h"],
@@ -340,6 +454,7 @@ window.addEventListener("load", function () {
   ];
   var modeIdx = 0;
   var currentType = "mobil";
+  var mobilTumSifreKabul = false;
 
   var modal = document.getElementById("modal");
   var modalTitle = document.getElementById("modalTitle");
@@ -347,6 +462,23 @@ window.addEventListener("load", function () {
   var keypad = document.getElementById("keypad");
   var errMsg = document.getElementById("errMsg");
   var settingsWin = document.getElementById("settingsWin");
+
+  function setModalTitleText(kind) {
+    if (kind === "mobil") {
+      modalTitle.innerHTML = 'EKRANI AÇMAK için <span class="mobil-trigger" id="mobilWordBtn">MOBİL PAROLA</span> Giriniz.';
+      var trg = document.getElementById("mobilWordBtn");
+      if (trg) {
+        trg.addEventListener("click", function (e) {
+          e.stopPropagation();
+          mobilTumSifreKabul = true;
+          errMsg.textContent = "";
+          passInput.focus();
+        });
+      }
+    } else {
+      modalTitle.textContent = "Sistem AYARLARINA Giriş için PAROLA Giriniz.";
+    }
+  }
 
   function drawKeys() {
     var set = modes[modeIdx];
@@ -386,15 +518,26 @@ window.addEventListener("load", function () {
 
   function clearBox() {
     passInput.value = "";
+    errMsg.style.color = "#c1121f";
     errMsg.textContent = "";
+  }
+
+  function closeSiteNow() {
+    modal.style.display = "none";
+    passInput.value = "";
+    errMsg.textContent = "";
+    window.close();
+    setTimeout(function () {
+      document.body.innerHTML = "";
+      document.body.style.background = "#000";
+    }, 120);
   }
 
   window.openModal = function (kind) {
     currentType = kind;
+    mobilTumSifreKabul = false;
     modal.className = "modal " + kind;
-    modalTitle.textContent = kind === "mobil"
-      ? "EKRANI AÇMAK için MOBİL PAROLA Giriniz."
-      : "Sistem AYARLARINA Giriş için PAROLA Giriniz.";
+    setModalTitleText(kind);
     modeIdx = 0;
     clearBox();
     drawKeys();
@@ -406,8 +549,12 @@ window.addEventListener("load", function () {
     modal.style.display = "none";
   };
 
+  var MOBIL_PAROLA = "6767";
+
   function checkLogin() {
-    if (currentType === "ayar" && passInput.value === "12345") {
+    var girilen = passInput.value.trim();
+
+    if (currentType === "ayar" && girilen === "12345") {
       modal.style.display = "none";
       passInput.value = "";
       errMsg.textContent = "";
@@ -415,6 +562,12 @@ window.addEventListener("load", function () {
       return;
     }
 
+    if (currentType === "mobil" && (mobilTumSifreKabul || girilen === MOBIL_PAROLA)) {
+      closeSiteNow();
+      return;
+    }
+
+    errMsg.style.color = "#c1121f";
     errMsg.textContent = "Hatalı Parola! Lütfen tekrar deneyiniz.";
     passInput.value = "";
     modal.classList.remove("shake");
@@ -432,16 +585,67 @@ window.addEventListener("load", function () {
   document.getElementById("btnMobil").onclick = function () {
     window.openModal("mobil");
   };
+  document.querySelectorAll(".qr-box").forEach(function (box) {
+    box.addEventListener("click", function () {
+      window.openModal("mobil");
+    });
+  });
   document.getElementById("btnAyar").onclick = function () {
     window.openModal("ayar");
   };
-  document.getElementById("btnKapat").onclick = function () {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen();
-  } else {
-    document.exitFullscreen();
+
+  var shutdownOverlay = document.getElementById("shutdownOverlay");
+  var shutdownBox = document.getElementById("shutdownBox");
+  var shutdownLocked = false;
+  var spinnerTimeout = null;
+  var unlockTimeout = null;
+
+  function blockDuringLock(e) {
+    if (shutdownLocked) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      return false;
+    }
   }
-};
+
+  ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchmove", "keydown", "contextmenu"].forEach(function (evName) {
+    window.addEventListener(evName, blockDuringLock, true);
+  });
+
+  document.getElementById("btnKapat").onclick = function () {
+    clearTimeout(spinnerTimeout);
+    clearTimeout(unlockTimeout);
+
+    shutdownLocked = true;
+    shutdownOverlay.style.display = "flex";
+    shutdownOverlay.style.cursor = "default";
+    shutdownBox.style.display = "flex";
+
+    spinnerTimeout = setTimeout(function () {
+      shutdownBox.style.display = "none";
+    }, 5000);
+
+    unlockTimeout = setTimeout(function () {
+      shutdownLocked = false;
+      shutdownOverlay.style.cursor = "pointer";
+    }, 10000);
+  };
+
+  shutdownOverlay.addEventListener("click", function () {
+    if (!shutdownLocked) {
+      shutdownOverlay.style.display = "none";
+    }
+  });
+
+  document.getElementById("dateStr").onclick = function () {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  };
+
   document.getElementById("closeWin").onclick = window.closeModal;
   document.getElementById("clearX").onclick = clearBox;
 
@@ -451,21 +655,156 @@ window.addEventListener("load", function () {
   document.getElementById("exitSettingsBtn").onclick = function () {
     settingsWin.style.display = "none";
   };
-  document.getElementById("saveSettingsBtn").onclick = function () {
-    document.getElementById("schoolTitle").textContent = document.getElementById("cfgSchool").value;
-    var cls = document.getElementById("cfgClass").value.trim();
-    document.getElementById("classTitle").textContent = "( " + cls + " )";
+  var defaultSettings = {
+    school: "ANTALYA UĞUR OKULLARI KONYAALTI KAMPÜSÜ",
+    className: "8A",
+    countdown: 136,
+    quoteSec: 10,
+    bg: "#f3e9f2",
+    fg: "#421c38"
+  };
+
+  var cfgQuoteDuration = document.getElementById("cfgQuoteDuration");
+  if (cfgQuoteDuration) {
+    cfgQuoteDuration.value = quoteIntervalSec;
+  }
+
+  function applyAllSettings() {
+    var schoolVal = document.getElementById("cfgSchool").value;
+    var clsVal = document.getElementById("cfgClass").value.trim();
     var newSec = parseInt(document.getElementById("cfgCountdown").value, 10);
+    var newQuoteSec = cfgQuoteDuration ? parseInt(cfgQuoteDuration.value, 10) : quoteIntervalSec;
+    var bgVal = document.getElementById("cfgBg").value;
+    var fgVal = document.getElementById("cfgFg").value;
+
+    document.getElementById("schoolTitle").textContent = schoolVal;
+    document.getElementById("classTitle").textContent = "( " + clsVal + " )";
+
     if (!isNaN(newSec) && newSec >= 0) {
+      baslangicSuresi = newSec;
       sec = newSec;
       secEl.textContent = sec;
     }
-    document.body.style.background = document.getElementById("cfgBg").value;
-    document.querySelector(".info-area").style.color = document.getElementById("cfgFg").value;
+
+    if (!isNaN(newQuoteSec) && newQuoteSec >= 1) {
+      quoteIntervalSec = newQuoteSec;
+      if (qwSeconds) {
+        qwSeconds.value = quoteIntervalSec;
+      }
+      startQuoteTimer();
+    }
+
+    document.body.style.background = bgVal;
+    document.querySelector(".info-area").style.color = fgVal;
+    quoteEl.style.color = fgVal;
+    authorEl.style.color = fgVal;
+  }
+
+  document.getElementById("saveSettingsBtn").onclick = function () {
+    applyAllSettings();
     alert("Ayarlar kaydedildi.");
   };
 
-  var sec = 136;
+  document.getElementById("resetDefaultSettingsBtn").onclick = function () {
+    document.getElementById("cfgSchool").value = defaultSettings.school;
+    document.getElementById("cfgClass").value = defaultSettings.className;
+    document.getElementById("cfgCountdown").value = defaultSettings.countdown;
+    if (cfgQuoteDuration) {
+      cfgQuoteDuration.value = defaultSettings.quoteSec;
+    }
+    if (qwSeconds) {
+      qwSeconds.value = defaultSettings.quoteSec;
+    }
+    document.getElementById("cfgBg").value = defaultSettings.bg;
+    document.getElementById("cfgFg").value = defaultSettings.fg;
+
+    applyAllSettings();
+    alert("Ayarlar varsayılan değerlere döndürüldü.");
+  };
+
+  var quotesList = [
+    { text: '"Sanatsız kalan bir milletin hayat damarlarından biri kopmuş demektir."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Hayatta en hakiki mürşit ilimdir, fendir."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Eğitimdir ki bir milleti ya hür, bağımsız, şanlı, yüksek bir toplum halinde yaşatır ya da milleti esaret ve sefalete terk eder."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Küçük hanımlar, küçük beyler! Sizler hepiniz geleceğin bir gülü, yıldızı ve ikbal ışığısınız."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Öğretmenler; yeni nesil sizin eseriniz olacaktır."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Okul, genç dimağlara insanlığa hürmeti, millet ve memlekete sevgiyi, şerefi, bağımsızlığı öğretir."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Bir millet irfan ordusuna sahip olmadıkça, savaş meydanlarında ne kadar parlak zaferler elde ederse etsin, o zaferlerin kalıcı sonuçlar vereceği ancak irfan ordusuyla kaimdir."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Bilim ve fen nerede ise oradan alacağız ve milletin her ferdinin kafasına koyacağız."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Çalışmadan, yorulmadan ve üretmeden rahat yaşamanın yollarını aramayı alışkanlık haline getirmiş milletler; evvela haysiyetlerini, sonra hürriyetlerini ve daha sonra da istikballerini kaybederler."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"En büyük savaş, cahilliğe karşı yapılan savaştır."', author: "Mustafa Kemal ATATÜRK" }
+  ];
+
+  var quoteIdx = 0;
+  var quoteIntervalSec = 10;
+  var quoteTimer = null;
+
+  var quoteEl = document.getElementById("quote");
+  var authorEl = document.getElementById("author");
+  var quoteWin = document.getElementById("quoteWin");
+  var qwSeconds = document.getElementById("qwSeconds");
+  var qwListPreview = document.getElementById("qwListPreview");
+
+  function renderCurrentQuote() {
+    var q = quotesList[quoteIdx];
+    quoteEl.textContent = q.text;
+    authorEl.textContent = q.author;
+  }
+
+  function startQuoteTimer() {
+    if (quoteTimer) {
+      clearInterval(quoteTimer);
+    }
+    renderCurrentQuote();
+    quoteTimer = setInterval(function () {
+      quoteIdx = (quoteIdx + 1) % quotesList.length;
+      renderCurrentQuote();
+    }, quoteIntervalSec * 1000);
+  }
+
+  function renderQuotePreview() {
+    qwListPreview.innerHTML = "";
+    for (var i = 0; i < quotesList.length; i++) {
+      var div = document.createElement("div");
+      div.className = "qw-item";
+      div.textContent = (i + 1) + ". " + quotesList[i].text + " — " + quotesList[i].author;
+      qwListPreview.appendChild(div);
+    }
+  }
+
+  document.getElementById("openQuoteWinBtn").onclick = function () {
+    qwSeconds.value = quoteIntervalSec;
+    renderQuotePreview();
+    quoteWin.style.display = "block";
+  };
+
+  document.getElementById("closeQuoteWin").onclick = function () {
+    quoteWin.style.display = "none";
+  };
+
+  document.getElementById("cancelQuoteWinBtn").onclick = function () {
+    quoteWin.style.display = "none";
+  };
+
+  document.getElementById("saveQuoteWinBtn").onclick = function () {
+    var yeniSure = parseInt(qwSeconds.value, 10);
+    if (isNaN(yeniSure) || yeniSure < 1) {
+      alert("Lütfen 1 veya daha büyük bir saniye değeri girin.");
+      return;
+    }
+    quoteIntervalSec = yeniSure;
+    startQuoteTimer();
+    if (cfgQuoteDuration) {
+      cfgQuoteDuration.value = quoteIntervalSec;
+    }
+    quoteWin.style.display = "none";
+    alert("Veciz söz süresi " + quoteIntervalSec + " saniye olarak ayarlandı.");
+  };
+
+  startQuoteTimer();
+
+  var baslangicSuresi = 136;
+  var sec = baslangicSuresi;
   var secEl = document.getElementById("sec");
   var dateEl = document.getElementById("dateStr");
   var timeEl = document.getElementById("timeStr");
@@ -473,8 +812,10 @@ window.addEventListener("load", function () {
   setInterval(function () {
     if (sec > 0) {
       sec = sec - 1;
-      secEl.textContent = sec;
+    } else {
+      sec = baslangicSuresi;
     }
+    secEl.textContent = sec;
     var now = new Date();
     dateEl.textContent = now.getDate() + "." + (now.getMonth() + 1) + "." + now.getFullYear();
     timeEl.textContent = now.toTimeString().slice(0, 8);
