@@ -64,7 +64,7 @@
   .info-area { text-align: center; padding: 0 20px; }
   .timer-text { font-size: 23px; color: #421c38; margin-bottom: 18px; }
   .timer-text span { color: #c1121f; font-size: 30px; font-weight: 700; margin: 0 6px; }
-  .quote { font-size: 22px; color: #421c38; margin-bottom: 10px; min-height: 30px; }
+  .quote { font-size: 22px; color: #c1121f; margin-bottom: 10px; min-height: 30px; }
   .author { font-size: 21px; color: #421c38; }
 
   .controls { display: flex; justify-content: center; gap: 24px; margin-bottom: 8px; }
@@ -74,12 +74,21 @@
     color: #421c38; cursor: pointer; border-radius: 3px;
   }
   .ctrl-btn:hover { background: rgba(255, 255, 255, 0.45); border-color: #a393a8; }
-  .footer {
+  .ctrl-btn img {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+    .footer {
     background: #ded2df; border-top: 1px solid #c5b5c7; padding: 6px 18px;
     display: flex; justify-content: space-between; gap: 12px; font-size: 14px;
     color: #421c38; font-weight: 700;
   }
-
+  #dateStr,
+  #timeStr {
+    color: #c1121f;
+  }
   /* Şifre Penceresi */
   .modal {
     display: none; position: fixed; top: 50%; left: 50%;
@@ -283,9 +292,9 @@
 
 <div>
   <div class="controls">
-    <button type="button" class="ctrl-btn" id="btnMobil">📱 Mobil Giriş</button>
-    <button type="button" class="ctrl-btn" id="btnKapat">🔴 Kapat</button>
-    <button type="button" class="ctrl-btn" id="btnAyar">⚙️ Ayarlar</button>
+    <button type="button" class="ctrl-btn" id="btnMobil"><img src="mobil.png" alt="Mobil Giriş"></button>
+    <button type="button" class="ctrl-btn" id="btnKapat"><img src="kapat.png" alt="Kapat"></button>
+    <button type="button" class="ctrl-btn" id="btnAyar"><img src="ayarlar.png" alt="Ayarlar"></button>
   </div>
   <div class="footer">
     <span id="dateStr" style="cursor:pointer;" title="Tam Ekran">8.12.2026</span>
@@ -522,15 +531,24 @@ window.addEventListener("load", function () {
     errMsg.textContent = "";
   }
 
-  function closeSiteNow() {
-    modal.style.display = "none";
-    passInput.value = "";
-    errMsg.textContent = "";
+  function finishCloseSite() {
     window.close();
     setTimeout(function () {
       document.body.innerHTML = "";
       document.body.style.background = "#000";
     }, 120);
+  }
+
+  function closeSiteNow() {
+    modal.style.display = "none";
+    passInput.value = "";
+    errMsg.textContent = "";
+
+    if (document.fullscreenElement && document.exitFullscreen) {
+      Promise.resolve(document.exitFullscreen()).catch(function () {}).finally(finishCloseSite);
+    } else {
+      finishCloseSite();
+    }
   }
 
   window.openModal = function (kind) {
@@ -694,10 +712,16 @@ window.addEventListener("load", function () {
       startQuoteTimer();
     }
 
-    document.body.style.background = bgVal;
-    document.querySelector(".info-area").style.color = fgVal;
-    quoteEl.style.color = fgVal;
+    document.body.style.backgroundImage = "none";
+    document.body.style.backgroundColor = bgVal;
+    document.querySelectorAll(".header h1, .header .sub, .qr-box, .info-area, .timer-text, .ctrl-btn, .footer")
+      .forEach(function (el) {
+        el.style.color = fgVal;
+      });
+    quoteEl.style.color = "#c1121f";
     authorEl.style.color = fgVal;
+    dateEl.style.color = "#c1121f";
+    timeEl.style.color = "#c1121f";
   }
 
   document.getElementById("saveSettingsBtn").onclick = function () {
