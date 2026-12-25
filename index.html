@@ -22,10 +22,11 @@
 
   .header { text-align: center; padding-top: 14px; }
   .header h1 {
-    color: #9e1b32;
+    font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+    color: #b62b4d;
     font-size: 36px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.6px;
     padding-bottom: 10px;
     border-bottom: 1px solid #d4c4d8;
     width: 96%;
@@ -62,10 +63,10 @@
   .logo-area img { max-height: 215px; width: auto; object-fit: contain; display: block; }
 
   .info-area { text-align: center; padding: 0 20px; }
-  .timer-text { font-size: 23px; color: #421c38; margin-bottom: 18px; }
-  .timer-text span { color: #c1121f; font-size: 30px; font-weight: 700; margin: 0 6px; }
-  .quote { font-size: 22px; color: #c1121f; margin-bottom: 10px; min-height: 30px; }
-  .author { font-size: 21px; color: #421c38; }
+  .timer-text { font-family: 'Arial Unicode MS', 'Arial Unicode', Arial, sans-serif; font-size: 23px; color: #691458; margin-bottom: 18px; font-weight: 400; }
+  .timer-text span { font-family: 'Arial Unicode MS', 'Arial Unicode', Arial, sans-serif; color: #c1121f; font-size: 30px; font-weight: 400; margin: 0 6px; }
+  .quote { font-family: 'Arial Unicode MS', 'Arial Unicode', Arial, sans-serif; font-size: 22px; color: #c1121f; margin-bottom: 10px; min-height: 30px; font-weight: 400; }
+  .author { font-size: 21px; color: #691458; }
 
   .controls { display: flex; justify-content: center; gap: 24px; margin-bottom: 8px; }
   .ctrl-btn {
@@ -80,15 +81,21 @@
     object-fit: contain;
     display: block;
   }
-    .footer {
+  .footer {
     background: #ded2df; border-top: 1px solid #c5b5c7; padding: 6px 18px;
     display: flex; justify-content: space-between; gap: 12px; font-size: 14px;
     color: #421c38; font-weight: 700;
   }
+  #usbkeyInfo {
+    color: #7a5372;
+  }
   #dateStr,
   #timeStr {
+    font-family: 'Gautami', sans-serif;
+    font-weight: 700;
     color: #c1121f;
   }
+
   /* Şifre Penceresi */
   .modal {
     display: none; position: fixed; top: 50%; left: 50%;
@@ -176,6 +183,51 @@
     border-radius: 3px; cursor: pointer; font-weight: 700; font-size: 11px;
   }
   .bot-btn:hover { background: #e6eef6; }
+
+  /* Ekran Klavyesi Penceresi */
+  .osk-win {
+    display: none;
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: 760px;
+    max-width: 96vw;
+    background: #e6ecef;
+    border: 1px solid #6c8299;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    z-index: 400;
+    padding: 8px 10px 10px;
+  }
+  .osk-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1c2833;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #b8c4d0;
+  }
+  .osk-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+  }
+  .osk-key {
+    height: 36px;
+    background: #f7f9fb;
+    border: 1px solid #7d91a6;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1c2833;
+    cursor: pointer;
+  }
+  .osk-key:hover { background: #e6eef6; }
+  .osk-key.wide { grid-column: span 2; }
+  .osk-key.space { grid-column: span 6; }
 
   .quote-win {
     display: none;
@@ -298,7 +350,7 @@
   </div>
   <div class="footer">
     <span id="dateStr" style="cursor:pointer;" title="Tam Ekran">8.12.2026</span>
-    <span>USBKEY PROGRAMI v2.0.0 &lt;Mobil Anahtar ile ANDROID ve IPHONE Telefonlarla Tahtayı Açabilirsiniz &gt;</span>
+    <span id="usbkeyInfo">USBKEY PROGRAMI v2.0.0 &lt;Mobil Anahtar ile ANDROID ve IPHONE Telefonlarla Tahtayı Açabilirsiniz &gt;</span>
     <span id="timeStr">13:21:33</span>
   </div>
 </div>
@@ -383,24 +435,23 @@
     <div class="sw-right-box">
       <div class="sw-row" style="margin-bottom:2px;">
         <span>Zemin Resmi Seç</span>
-        <button type="button" class="bot-btn" onclick="alert('Zemin resmi seçildi.')">Gözat</button>
+        <button type="button" class="bot-btn" id="browseBgBtn">Gözat</button>
       </div>
       <div style="width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid #8fa3b8; border-radius: 6px; padding: 8px;">
         <img src="fatih.png" alt="FATİH Logosu" style="max-width: 100%; max-height: 100%; object-fit: contain;">
       </div>
-      <button type="button" class="side-btn" onclick="alert('Giriş parolası değiştirme penceresi.')">🔑 Giriş PAROLASI Değiştir</button>
-      <button type="button" class="side-btn" onclick="alert('Sistem güncel (v2.0.0).')">🔄 Güncelleme Kontrol Et</button>
+      <button type="button" class="side-btn" id="changePassBtn">🔑 Giriş PAROLASI Değiştir</button>
+      <button type="button" class="side-btn" id="checkUpdateBtn">🔄 Güncelleme Kontrol Et</button>
       <button type="button" class="side-btn" id="openQuoteWinBtn">💬 Veciz Sözler</button>
-      <button type="button" class="side-btn" onclick="alert('Varsayılan ayarlara sıfırlandı.')">♻️ Ayarları Sıfırla</button>
-      <button type="button" class="side-btn" onclick="alert('USBKEY kaldırma işlemi.')">🗑️ USBKEY Kaldır</button>
-      <a href="#" style="color:#1d3557; font-weight:700;" onclick="event.preventDefault(); alert('Koruma durduruldu.');">Korumayı Durdur ve Programı Kapat..</a>
+      <button type="button" class="side-btn" id="resetSideBtn">♻️ Ayarları Sıfırla</button>
+      <button type="button" class="side-btn" id="removeUsbkeyBtn">🗑️ USBKEY Kaldır</button>
+      <a href="#" id="stopProtectionLink" style="color:#1d3557; font-weight:700;">Korumayı Durdur ve Programı Kapat..</a>
     </div>
   </div>
 
   <div class="sw-checks">
     <label><input type="checkbox" checked> MOBİLDEN AÇILSIN.</label>
     <label><input type="checkbox" checked> SİSTEM KORUMASI AKTİF.</label>
-    <button type="button" class="bot-btn" id="resetDefaultSettingsBtn">AYARLARI VARSAYILAN YAP</button>
     <label><input type="checkbox" checked> UZAKTAN ERİŞİME İZİN VER.</label>
     <label><input type="checkbox"> KİLİT MODUNU AÇ</label>
   </div>
@@ -412,12 +463,21 @@
   </div>
 
   <div class="sw-bottom-btns">
-    <button type="button" class="bot-btn" onclick="alert('Dosyadan ayarlar yüklendi.')">Dosyadan Ayarları Yükle</button>
-    <button type="button" class="bot-btn" onclick="alert('Ayarlar dosyaya kaydedildi.')">Ayarları Dosyaya Kaydet</button>
-    <button type="button" class="bot-btn" onclick="document.getElementById('btnAyar').click()">Ekran Klavyesi</button>
+    <button type="button" class="bot-btn" id="loadCfgFileBtn">Dosyadan Ayarları Yükle</button>
+    <button type="button" class="bot-btn" id="saveCfgFileBtn">Ayarları Dosyaya Kaydet</button>
+    <button type="button" class="bot-btn" id="openOskBtn">Ekran Klavyesi</button>
     <button type="button" class="bot-btn" id="saveSettingsBtn">⚙️ Ayarları Kaydet</button>
     <button type="button" class="bot-btn" id="exitSettingsBtn">❌ Çıkış</button>
   </div>
+</div>
+
+<!-- Ekran Klavyesi -->
+<div class="osk-win" id="oskWin">
+  <div class="osk-header">
+    <span>⌨️ Ekran Klavyesi</span>
+    <span class="close-win" id="closeOskBtn">✕</span>
+  </div>
+  <div class="osk-grid" id="oskGrid"></div>
 </div>
 
 <div class="quote-win" id="quoteWin">
@@ -448,6 +508,18 @@
 
 <script>
 window.addEventListener("load", function () {
+  function tryEnterFullscreen() {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    }
+  }
+
+  tryEnterFullscreen();
+  document.addEventListener("pointerdown", function onceFs() {
+    tryEnterFullscreen();
+    document.removeEventListener("pointerdown", onceFs);
+  }, { passive: true });
+
   document.addEventListener("contextmenu", function (e) {
     e.preventDefault();
   });
@@ -463,7 +535,7 @@ window.addEventListener("load", function () {
   ];
   var modeIdx = 0;
   var currentType = "mobil";
-  var mobilTumSifreKabul = false;
+  var mobilTumSifreKabul = true;
 
   var modal = document.getElementById("modal");
   var modalTitle = document.getElementById("modalTitle");
@@ -471,6 +543,76 @@ window.addEventListener("load", function () {
   var keypad = document.getElementById("keypad");
   var errMsg = document.getElementById("errMsg");
   var settingsWin = document.getElementById("settingsWin");
+  var oskWin = document.getElementById("oskWin");
+  var oskGrid = document.getElementById("oskGrid");
+  var lastFocusedInput = document.getElementById("cfgSchool");
+  var oskShift = false;
+
+  document.querySelectorAll("input").forEach(function (inp) {
+    if (inp.type !== "color" && inp.type !== "checkbox") {
+      inp.addEventListener("focus", function () {
+        lastFocusedInput = inp;
+      });
+    }
+  });
+
+  var oskKeys = [
+    "1","2","3","4","5","6","7","8","9","0","-","⌫",
+    "q","w","e","r","t","y","u","ı","o","p","ğ","ü",
+    "a","s","d","f","g","h","j","k","l","ş","i","⇧",
+    "z","x","c","v","b","n","m","ö","ç","CLR","SPACE","OK"
+  ];
+
+  function renderOsk() {
+    oskGrid.innerHTML = "";
+    oskKeys.forEach(function (k) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "osk-key";
+      if (k === "SPACE") {
+        btn.className += " space";
+        btn.textContent = "Boşluk";
+      } else if (k === "⌫") {
+        btn.className += " wide";
+        btn.textContent = "Sil";
+      } else if (k === "CLR") {
+        btn.textContent = "Temizle";
+      } else if (k === "⇧") {
+        btn.textContent = oskShift ? "ABC" : "abc";
+      } else {
+        btn.textContent = oskShift ? k.toLocaleUpperCase("tr-TR") : k;
+      }
+
+      btn.onclick = function () {
+        if (!lastFocusedInput) return;
+        if (k === "⌫") {
+          lastFocusedInput.value = lastFocusedInput.value.slice(0, -1);
+        } else if (k === "CLR") {
+          lastFocusedInput.value = "";
+        } else if (k === "⇧") {
+          oskShift = !oskShift;
+          renderOsk();
+        } else if (k === "SPACE") {
+          lastFocusedInput.value += " ";
+        } else if (k === "OK") {
+          oskWin.style.display = "none";
+        } else {
+          var ch = oskShift ? k.toLocaleUpperCase("tr-TR") : k;
+          lastFocusedInput.value += ch;
+        }
+        lastFocusedInput.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      oskGrid.appendChild(btn);
+    });
+  }
+
+  document.getElementById("openOskBtn").onclick = function () {
+    renderOsk();
+    oskWin.style.display = oskWin.style.display === "block" ? "none" : "block";
+  };
+  document.getElementById("closeOskBtn").onclick = function () {
+    oskWin.style.display = "none";
+  };
 
   function setModalTitleText(kind) {
     if (kind === "mobil") {
@@ -479,7 +621,7 @@ window.addEventListener("load", function () {
       if (trg) {
         trg.addEventListener("click", function (e) {
           e.stopPropagation();
-          mobilTumSifreKabul = true;
+          mobilTumSifreKabul = !mobilTumSifreKabul;
           errMsg.textContent = "";
           passInput.focus();
         });
@@ -553,7 +695,7 @@ window.addEventListener("load", function () {
 
   window.openModal = function (kind) {
     currentType = kind;
-    mobilTumSifreKabul = false;
+    mobilTumSifreKabul = true;
     modal.className = "modal " + kind;
     setModalTitleText(kind);
     modeIdx = 0;
@@ -567,7 +709,7 @@ window.addEventListener("load", function () {
     modal.style.display = "none";
   };
 
-  var MOBIL_PAROLA = "6767";
+  var MOBIL_PAROLA = "0767";
 
   function checkLogin() {
     var girilen = passInput.value.trim();
@@ -669,10 +811,23 @@ window.addEventListener("load", function () {
 
   document.getElementById("closeSettings").onclick = function () {
     settingsWin.style.display = "none";
+    oskWin.style.display = "none";
   };
   document.getElementById("exitSettingsBtn").onclick = function () {
     settingsWin.style.display = "none";
+    oskWin.style.display = "none";
   };
+
+  document.getElementById("browseBgBtn").onclick = function () {};
+  document.getElementById("changePassBtn").onclick = function () {};
+  document.getElementById("checkUpdateBtn").onclick = function () {};
+  document.getElementById("removeUsbkeyBtn").onclick = function () {};
+  document.getElementById("loadCfgFileBtn").onclick = function () {};
+  document.getElementById("saveCfgFileBtn").onclick = function () {};
+  document.getElementById("stopProtectionLink").onclick = function (e) {
+    e.preventDefault();
+  };
+
   var defaultSettings = {
     school: "ANTALYA UĞUR OKULLARI KONYAALTI KAMPÜSÜ",
     className: "8A",
@@ -714,22 +869,21 @@ window.addEventListener("load", function () {
 
     document.body.style.backgroundImage = "none";
     document.body.style.backgroundColor = bgVal;
-    document.querySelectorAll(".header h1, .header .sub, .qr-box, .info-area, .timer-text, .ctrl-btn, .footer")
+    document.querySelectorAll(".header .sub, .qr-box, .info-area, .ctrl-btn, .footer")
       .forEach(function (el) {
         el.style.color = fgVal;
       });
+    document.getElementById("schoolTitle").style.color = "#b62b4d";
+    document.querySelector(".timer-text").style.color = "#691458";
+    secEl.style.color = "#c1121f";
     quoteEl.style.color = "#c1121f";
-    authorEl.style.color = fgVal;
+    authorEl.style.color = "#691458";
+    document.getElementById("usbkeyInfo").style.color = "#7a5372";
     dateEl.style.color = "#c1121f";
     timeEl.style.color = "#c1121f";
   }
 
-  document.getElementById("saveSettingsBtn").onclick = function () {
-    applyAllSettings();
-    alert("Ayarlar kaydedildi.");
-  };
-
-  document.getElementById("resetDefaultSettingsBtn").onclick = function () {
+  function resetToDefaults() {
     document.getElementById("cfgSchool").value = defaultSettings.school;
     document.getElementById("cfgClass").value = defaultSettings.className;
     document.getElementById("cfgCountdown").value = defaultSettings.countdown;
@@ -743,13 +897,18 @@ window.addEventListener("load", function () {
     document.getElementById("cfgFg").value = defaultSettings.fg;
 
     applyAllSettings();
-    alert("Ayarlar varsayılan değerlere döndürüldü.");
+  }
+
+  document.getElementById("saveSettingsBtn").onclick = function () {
+    applyAllSettings();
   };
+
+  document.getElementById("resetSideBtn").onclick = resetToDefaults;
 
   var quotesList = [
     { text: '"Sanatsız kalan bir milletin hayat damarlarından biri kopmuş demektir."', author: "Mustafa Kemal ATATÜRK" },
     { text: '"Hayatta en hakiki mürşit ilimdir, fendir."', author: "Mustafa Kemal ATATÜRK" },
-    { text: '"Eğitimdir ki bir milleti ya hür, bağımsız, şanlı, yüksek bir toplum halinde yaşatır ya da milleti esaret ve sefalete terk eder."', author: "Mustafa Kemal ATATÜRK" },
+    { text: '"Madem herkes çıkara bakıyor, çıkarıyorum bakın."', author: "Diojen" },
     { text: '"Küçük hanımlar, küçük beyler! Sizler hepiniz geleceğin bir gülü, yıldızı ve ikbal ışığısınız."', author: "Mustafa Kemal ATATÜRK" },
     { text: '"Öğretmenler; yeni nesil sizin eseriniz olacaktır."', author: "Mustafa Kemal ATATÜRK" },
     { text: '"Okul, genç dimağlara insanlığa hürmeti, millet ve memlekete sevgiyi, şerefi, bağımsızlığı öğretir."', author: "Mustafa Kemal ATATÜRK" },
@@ -813,7 +972,7 @@ window.addEventListener("load", function () {
   document.getElementById("saveQuoteWinBtn").onclick = function () {
     var yeniSure = parseInt(qwSeconds.value, 10);
     if (isNaN(yeniSure) || yeniSure < 1) {
-      alert("Lütfen 1 veya daha büyük bir saniye değeri girin.");
+      qwSeconds.value = quoteIntervalSec;
       return;
     }
     quoteIntervalSec = yeniSure;
@@ -822,7 +981,6 @@ window.addEventListener("load", function () {
       cfgQuoteDuration.value = quoteIntervalSec;
     }
     quoteWin.style.display = "none";
-    alert("Veciz söz süresi " + quoteIntervalSec + " saniye olarak ayarlandı.");
   };
 
   startQuoteTimer();
